@@ -1,0 +1,17 @@
+{
+  "name": "aio-playwright-reporter-demo",
+  "version": "1.0.0",
+  "description": "AIO Tests reporter for reporting results from Playwright to AIO Tests",
+  "main": "index.js",
+  "scripts": {},
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@playwright/test": "^1.49.1",
+    "@types/node": "^22.10.7"
+  },
+  "dependencies": {
+    "aiotests-playwright-reporter": "^2.0.1"
+  }
+}
