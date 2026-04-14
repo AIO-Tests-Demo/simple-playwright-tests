@@ -25,3 +25,19 @@ jobs:
         name: playwright-report
         path: playwright-report/
         retention-days: 30
+    - name: Call API
+      env:
+        API_TOKEN: ${{ secrets.API_TOKEN }}
+      run: |
+        if [ -z "$API_TOKEN" ]; then
+          echo "API_TOKEN is not configured."
+          exit 1
+        fi
+        curl --fail --show-error --silent -X POST "https://tcms.aiojiraapps.com/aio-tcms/api/v1/project/AT/testcycle/AT-CY-Adhoc/import/results?type=Junit" \
+          -H "accept: application/json;charset=utf-8" \
+          -H "Authorization: AioAuth $API_TOKEN" \
+          -H "Content-Type: multipart/form-data" \
+          -F "updateDatasets=true" \
+          -F "createNewRun=true" \
+          -F "addCaseToCycle=true" \
+          -F "file=@webdriverio-+-cucumber-example_17760879523966292.json;type=application/json"
